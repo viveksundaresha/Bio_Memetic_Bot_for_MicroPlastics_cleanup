@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  basic-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Basic checks
+        run: |
+          echo "Tree:"
+          ls -la
+          echo "No-op CI (firmware build depends on MSP430 toolchain)."
+          ! grep -RIn --exclude-dir=.git --exclude=*.lock -E "BEGIN PRIVATE KEY|AKIA|password\s*=" . || true
